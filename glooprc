@@ -1,0 +1,21 @@
+# requires a directory called `build` to exist
+req dir build
+
+# creates and stores variables
+set $flags [arr -std=gnu11 -ggdb]
+set $target gloop
+set $src [glob .*\.c]
+
+# compile .c files into .o files
+foreach $src
+	# takes <base>.c and turns it into build/<base>.o
+	set $obj [baserep $@ build/%.o]
+	#if $@ older $obj or [glob .*\.h] older $obj
+		-gcc -o $obj -c $@ $flags
+		+echo $obj
+	#end
+end
+
+# compile final binary from the .o files
++gcc -o $target build/*.o $flags
++echo $target
